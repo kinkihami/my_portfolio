@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { COUNTRY_CODES } from "@/content/countryCodes";
 import { PROFILE_DATA } from "@/content/profile";
 import { Button } from "@/components/ui/button";
 
-const { email, phone, linkedinUrl, githubUrl, location, formEndpoint } = PROFILE_DATA;
+const { email, phone, linkedinUrl, githubUrl, location } = PROFILE_DATA;
 
 export function ContactSection() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -12,21 +13,12 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-
-    if (!formEndpoint) {
-      window.location.assign(
-        `mailto:${email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.message)}`
-      );
-      return;
-    }
-
     setStatus("submitting");
     try {
-      const res = await fetch(formEndpoint, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       if (!res.ok) throw new Error(`Contact form returned ${res.status}`);
       form.reset();
@@ -65,23 +57,36 @@ export function ContactSection() {
         </div>
 
         <form className="form" onSubmit={handleSubmit}>
-          {formEndpoint && (
-            <>
-              <label htmlFor="name">Your name</label>
-              <input id="name" name="name" type="text" autoComplete="name" required />
-              <label htmlFor="email">Your email</label>
-              <input id="email" name="email" type="email" autoComplete="email" required />
-            </>
-          )}
+          <label htmlFor="name">Your name</label>
+          <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required />
+          <label htmlFor="email">Your email</label>
+          <input id="email" name="email" type="email" autoComplete="email" maxLength={200} required />
+          <label htmlFor="phone">Phone (optional)</label>
+          <div className="form__phone">
+            <select name="countryCode" defaultValue="+91" autoComplete="tel-country-code" aria-label="Country code">
+              {COUNTRY_CODES.map(([country, code]) => (
+                <option key={country} value={code}>
+                  {country} ({code})
+                </option>
+              ))}
+            </select>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel-national"
+              pattern="[\d\s\(\)\.\-]{4,20}"
+              title="Digits only, without the country code"
+            />
+          </div>
           <label htmlFor="subject">Subject</label>
-          <input id="subject" name="subject" type="text" autoComplete="off" required />
+          <input id="subject" name="subject" type="text" autoComplete="off" maxLength={200} required />
           <label htmlFor="message">Message</label>
-          <textarea id="message" name="message" rows={5} autoComplete="off" required />
+          <textarea id="message" name="message" rows={5} autoComplete="off" maxLength={5000} required />
           <Button type="submit" disabled={status === "submitting"}>
-            {!formEndpoint ? "Open in email" : status === "submitting" ? "Sending…" : "Send message"}
+            {status === "submitting" ? "Sending…" : "Send message"}
           </Button>
           <p className="form__help" role="status">
-            {!formEndpoint && "This opens your email app with the message filled in."}
             {status === "success" && "Your message was sent. I will reply by email."}
             {status === "error" && `That did not send. Please write to ${email} instead.`}
           </p>

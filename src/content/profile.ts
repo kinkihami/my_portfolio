@@ -15,9 +15,7 @@ export const PROFILE_DATA = {
   resumePdf: "/Mohamed-Hameesh-C-Resume.pdf",
   githubUrl: "https://github.com/kinkihami",
   linkedinUrl: "https://www.linkedin.com/in/mohamed-hameesh-740710329",
-  siteUrl: "https://my-portfolio-eight-beta-13.vercel.app",
-  // JSON POST endpoint for the contact form. While empty, the form opens the visitor's email app.
-  formEndpoint: "",
+  siteUrl: "https://mohamedhameesh.vercel.app",
 
   metrics: [
     { value: "2.5+", label: "years building Flutter apps, internship included" },

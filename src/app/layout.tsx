@@ -26,7 +26,7 @@ const dmMono = DM_Mono({
 
 const title = "Mohamed Hameesh C, Flutter Developer & Product Engineer";
 const description =
-  "Flutter developer in Kerala, India with 2.5+ years of experience. Builds and releases Android and iOS apps, including 7+ white-label apps on Google Play and the App Store.";
+  "2.5+ years building Android and iOS apps, including 7+ white-label apps on Google Play and the App Store.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE_DATA.siteUrl),
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     description,
     siteName: "Mohamed Hameesh C",
   },
-  twitter: { card: "summary", title, description },
+  twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
 };
 
