@@ -1,35 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { DM_Mono, Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { ScrollProgress } from "@/components/chrome/ScrollProgress";
-import { CustomCursor } from "@/components/chrome/CustomCursor";
+import { PROFILE_DATA } from "@/content/profile";
 
-const outfit = Outfit({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-outfit",
+  weight: "700",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400", "500"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
   display: "swap",
 });
+
+const title = "Mohamed Hameesh C, Flutter Developer & Product Engineer";
+const description =
+  "Flutter developer in Kerala, India with 2.5+ years of experience. Builds and releases Android and iOS apps, including 7+ white-label apps on Google Play and the App Store.";
 
 export const metadata: Metadata = {
-  title: "Mohamed Hameesh C — Flutter Developer & Product Engineer",
-  description:
-    "Production cross-platform mobile engineering with clean architecture, multi-tenant isolation, and verified reliability under real constraints.",
+  metadataBase: new URL(PROFILE_DATA.siteUrl),
+  title,
+  description,
   keywords: [
     "Mohamed Hameesh C",
     "Flutter Developer",
@@ -45,47 +47,28 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://hameesh.dev",
-    title: "Mohamed Hameesh C — Flutter Developer & Product Engineer",
-    description:
-      "Production cross-platform mobile engineering with clean architecture, multi-tenant isolation, and verified reliability.",
-    siteName: "Mohamed Hameesh C Portfolio",
+    url: "/",
+    title,
+    description,
+    siteName: "Mohamed Hameesh C",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mohamed Hameesh C — Flutter Developer & Product Engineer",
-    description:
-      "Production cross-platform mobile engineering with clean architecture, multi-tenant isolation, and verified reliability.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary", title, description },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04060C",
-  colorScheme: "dark",
+  themeColor: "#faf7ef",
+  colorScheme: "light",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} dark`}
-      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${schibsted.variable} ${instrument.variable} ${dmMono.variable}`}
     >
-      <body className="bg-[#04060C] text-[#E2E8F0] antialiased selection:bg-cyan-500/30 selection:text-white relative min-h-screen font-sans">
-        <SmoothScrollProvider>
-          <ScrollProgress />
-          <CustomCursor />
-          {children}
-        </SmoothScrollProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

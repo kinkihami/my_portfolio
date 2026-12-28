@@ -1,89 +1,86 @@
+import type { Tint } from "./projects";
+
 export interface SkillGroup {
   id: string;
   category: string;
-  tag: string;
   items: string[];
-  featured?: boolean;
+  tint: Tint;
+  /** Columns out of 12 on wide screens. */
+  span: 3 | 4 | 5 | 6 | 7;
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: "languages",
-    category: "Languages",
-    tag: "CORE_SYNTAX",
-    items: ["Dart", "JavaScript", "PHP", "HTML5", "CSS3"],
-    featured: true,
-  },
-  {
-    id: "mobile",
-    category: "Mobile Core",
-    tag: "CLIENT_PLATFORM",
-    items: ["Flutter", "Android", "Firebase"],
-    featured: true,
-  },
-  {
     id: "architecture",
-    category: "Architecture & State",
-    tag: "SYSTEM_DESIGN",
+    category: "Architecture",
     items: [
       "Clean Architecture",
       "MVVM",
-      "BLoC / Cubit",
-      "Provider",
+      "BLoC and Cubit",
       "Riverpod",
+      "Provider",
       "GetX",
-      "Dependency Injection (GetIt)",
+      "GoRouter",
+      "GetIt and Injectable",
     ],
+    tint: "mint",
+    span: 6,
+  },
+  { id: "mobile", category: "Mobile", items: ["Flutter", "Android", "iOS", "Firebase"], tint: "sky", span: 3 },
+  {
+    id: "languages",
+    category: "Languages",
+    items: ["Dart", "JavaScript", "PHP", "HTML5", "CSS3"],
+    tint: "straw",
+    span: 3,
   },
   {
     id: "backend-apis",
-    category: "Backend & APIs",
-    tag: "NETWORKING",
-    items: [
-      "REST APIs",
-      "Dio",
-      "Retrofit",
-      "WebSockets",
-      "Firebase Cloud Messaging (FCM)",
-    ],
-  },
-  {
-    id: "data-storage",
-    category: "Data & Storage",
-    tag: "PERSISTENCE",
-    items: ["Firebase", "SQLite / Sqflite", "Hive", "Shared Preferences"],
+    category: "Backend and APIs",
+    items: ["REST", "Dio", "Retrofit", "Freezed", "WebSockets", "Firebase Cloud Messaging"],
+    tint: "apricot",
+    span: 4,
   },
   {
     id: "security",
-    category: "Security & Isolation",
-    tag: "HARDENING",
-    items: [
-      "Multi-tenant access isolation",
-      "Runtime Application Self-Protection (RASP)",
-      "Secure local token storage",
-    ],
+    category: "Security",
+    items: ["Multi-tenant isolation", "Runtime self-protection (RASP)", "Secure token storage"],
+    tint: "rose",
+    span: 5,
+  },
+  {
+    id: "databases",
+    category: "Databases",
+    items: ["Firebase", "SQLite", "Hive", "Shared Preferences"],
+    tint: "iris",
+    span: 3,
   },
   {
     id: "maps-native",
-    category: "Maps & Native Platform",
-    tag: "INTEGRATION",
-    items: [
-      "Google Maps SDK",
-      "Live location tracking",
-      "Native Android integrations",
-      "Home-screen widgets",
-    ],
+    category: "Maps and native",
+    items: ["Google Maps SDK", "Live location", "Native Android", "Home-screen widgets"],
+    tint: "sky",
+    span: 6,
   },
   {
-    id: "tools-ops",
-    category: "Tools & Deployment",
-    tag: "TOOLCHAIN",
-    items: [
-      "Git",
-      "Shell scripting",
-      "Figma",
-      "Google Play Console",
-      "App Store Connect",
-    ],
+    id: "documents",
+    category: "Documents",
+    items: ["PDF generation and printing", "QR and barcode scanning"],
+    tint: "straw",
+    span: 6,
+  },
+  {
+    id: "ai",
+    category: "AI-assisted development",
+    items: ["Claude Code", "OpenAI Codex", "Google Antigravity"],
+    tint: "mint",
+    span: 5,
+  },
+  {
+    id: "tools",
+    category: "Tools and release",
+    items: ["Git", "Shell scripting", "Figma", "PostHog", "Google Play Console", "App Store Connect"],
+    tint: "iris",
+    span: 7,
   },
 ];

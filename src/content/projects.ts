@@ -1,155 +1,140 @@
+export type Tint = "rose" | "apricot" | "straw" | "mint" | "sky" | "iris";
+
 export interface PrimaryProject {
-  id: string;
-  code: string;
+  id: "edmento-resolve" | "easypack" | "edmento-bus";
   title: string;
   subtitle: string;
-  category: string;
-  note: string;
   highlights: string[];
-  stack: string[];
-  playStoreUrl?: string;
-  appStoreUrl?: string;
-  webUrl?: string;
-  screenshotSlot?: string;
-  accentHue?: string;
+  playStoreUrl: string;
+  appStoreUrl: string;
+  tint: Tint;
 }
 
 export interface SecondaryProject {
   id: string;
-  code: string;
   title: string;
-  dates: string;
-  stack: string[];
+  context: string;
   summary: string;
-  tags: string[];
+}
+
+export interface TrayApp {
+  id: string;
+  title: string;
+  summary: string;
+  status: string;
+  tint: Tint;
+  playStoreUrl?: string;
+  appStoreUrl?: string;
 }
 
 export const PRIMARY_PROJECTS: PrimaryProject[] = [
   {
     id: "edmento-resolve",
-    code: "PRJ_RESOLVE_01",
     title: "Edmento Resolve",
-    subtitle: "AI-integrated multi-tenant school management platform",
-    category: "Production Enterprise Platform",
-    note: "Architected and shipped a multi-tenant platform with 10+ role-based dashboards, deployed across 7+ white-label applications. Identified and mitigated a cross-tenant authentication vulnerability via school_id header injection with server-side validation enforcing strict tenant isolation. Re-architected the auth response model from a flat role structure to a school-to-roles hierarchy, enabling a single identity across multiple institutions. Delivered modules for real-time timetables, attendance, assessments, substitution management, online fee payments, Google Meet, and WebSocket chat.",
+    subtitle: "An AI-integrated school platform, shipped as 7+ white-label apps.",
     highlights: [
-      "10+ role-based dashboards across 7+ white-label applications",
-      "Resolved cross-tenant auth vulnerability with school_id header isolation",
-      "Re-engineered auth model to school-to-roles hierarchy for multi-institution users",
-      "Shipped real-time timetables, attendance, assessments, fee payments, and WebSocket chat",
+      "Real-time timetables, attendance and assessments",
+      "Substitutions, online fees and meeting scheduling",
+      "Google Meet and WebSocket chat",
+      "Tenant-aware requests, validated on the server",
     ],
-    stack: [
-      "Flutter",
-      "Dart",
-      "Dio",
-      "WebSockets",
-      "FCM",
-      "Clean Architecture",
-      "BLoC",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.edmento.edmento_international_school",
+    appStoreUrl: "https://apps.apple.com/in/app/edmento-resolve-ai/id6757095492",
+    tint: "mint",
+  },
+  {
+    id: "easypack",
+    title: "EasyPack",
+    subtitle: "An ERP and production tracker for corrugated box makers.",
+    highlights: [
+      "Sales, procurement, inventory and accounts",
+      "Feature-first Clean Architecture, BLoC and GoRouter",
+      "Xafana, an AI assistant with voice and chat",
+      "Design tokens enforced by automated tests",
     ],
-    playStoreUrl: "TODO_PLAY_URL_RESOLVE",
-    appStoreUrl: "TODO_APPSTORE_URL_RESOLVE",
-    screenshotSlot: "public/projects/resolve.png",
-    accentHue: "amber",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.edmento.easypack",
+    appStoreUrl: "https://apps.apple.com/in/app/easypack/id6844026968",
+    tint: "apricot",
   },
   {
     id: "edmento-bus",
-    code: "PRJ_TRANS_02",
-    title: "Edmento School Bus Management",
-    subtitle: "Live GPS fleet tracking and logistics operations",
-    category: "Fleet Telemetry & Tracking",
-    note: "Live GPS bus tracking connecting parents, drivers, and school administrators in real time. Built automated fee reminders, driver/student leave tracking, transport attendance, and route management. Designed a fraud-resistant, cost-efficient mileage verification workflow for outsourced transport vehicles: replaced continuous GPS streaming and cloud AI-OCR processing with driver-submitted odometer photo uploads plus manual verification, eliminating cloud inference costs and mobile battery drain.",
+    title: "Edmento School Bus",
+    subtitle: "Live GPS tracking for parents, drivers and school administrators.",
     highlights: [
-      "Real-time GPS bus tracking connecting parents, drivers, and administrators",
-      "Automated fee reminders, route management, and transport attendance workflows",
-      "Engineered fraud-resistant odometer photo audit workflow over costly continuous GPS/AI-OCR",
-      "Optimized battery consumption on low-end driver hardware",
+      "Automated fee reminders",
+      "Driver and student leave tracking",
+      "Transport attendance and route management",
     ],
-    stack: [
-      "Flutter",
-      "Dart",
-      "Google Maps SDK",
-      "Live Geolocation",
-      "FCM",
-      "Clean Architecture",
-    ],
-    playStoreUrl: "TODO_PLAY_URL_BUS",
-    appStoreUrl: "TODO_APPSTORE_URL_BUS",
-    screenshotSlot: "public/projects/bus.png",
-    accentHue: "amber",
-  },
-  {
-    id: "frosty-business",
-    code: "PRJ_LOGIS_03",
-    title: "Frosty Business",
-    subtitle: "Delivery partner operations and fulfillment platform (TL Technologies)",
-    category: "Logistics & On-Demand Dispatch",
-    note: "Built delivery partner operations application handling real-time order acceptance, dispatch management, background live location updates, and earnings/payout tracking. Also contributed cross-functional modules to Frosty Foods, the consumer-facing food and grocery ordering application.",
-    highlights: [
-      "Real-time order acceptance, dispatch workflows, and route optimization",
-      "Background live location tracking and dispatch telemetry",
-      "Transparent payout and earnings tracking for delivery fleets",
-      "Cross-contributed to Frosty Foods consumer ordering platform",
-    ],
-    stack: [
-      "Flutter",
-      "Dart",
-      "REST APIs",
-      "Live Tracking",
-      "Provider",
-      "Android Background Services",
-    ],
-    playStoreUrl: "TODO_PLAY_URL_FROSTY",
-    screenshotSlot: "public/projects/frosty.png",
-    accentHue: "amber",
-  },
-  {
-    id: "every-home",
-    code: "PRJ_MKTP_04",
-    title: "Every Home",
-    subtitle: "US home services and hardware marketplace (TL Technologies)",
-    category: "Services Marketplace",
-    note: "Developed core mobile modules for on-demand home service booking, scheduling coordination, and seamless multi-role account switching between service consumers and verified service providers.",
-    highlights: [
-      "On-demand home service booking workflows and schedule coordination",
-      "Multi-role account switching between service consumers and contractors",
-      "Modular Clean Architecture with Riverpod state management",
-    ],
-    stack: ["Flutter", "Dart", "REST APIs", "Riverpod", "Clean Architecture"],
-    screenshotSlot: "public/projects/everyhome.png",
-    accentHue: "amber",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.edmento.edmento_school_bus_management",
+    appStoreUrl: "https://apps.apple.com/in/app/edmento-school-bus-management/id6784218226",
+    tint: "sky",
   },
 ];
 
 export const SECONDARY_PROJECTS: SecondaryProject[] = [
   {
+    id: "frosty-business",
+    title: "Frosty Business",
+    context: "TL Technologies",
+    summary:
+      "Delivery-partner app for order acceptance, dispatch, live location and payouts. Released on Google Play.",
+  },
+  {
+    id: "every-home",
+    title: "Every Home",
+    context: "TL Technologies",
+    summary:
+      "Core modules for a US home-services and hardware marketplace: booking and multi-role account switching.",
+  },
+  {
     id: "sales-lead-tracker",
-    code: "MOD_REC_05",
     title: "Sales Lead & Call Recording Tracker",
-    dates: "Jul 2026",
-    stack: ["Flutter", "Native Android", "Dart"],
+    context: "Project, July 2026",
     summary:
-      "Lead and contact management with call-recording workflows; integrated native Android audio capture and storage to eliminate third-party paid API dependencies.",
-    tags: ["Native Android", "Audio Capture", "Cost Reduction"],
+      "Leads, contacts and call recordings, captured through native Android to rely less on paid APIs.",
   },
   {
-    id: "posterify",
-    code: "APP_POSTER_06",
-    title: "Posterify",
-    dates: "Aug – Sep 2024",
-    stack: ["Flutter", "PHP", "Provider", "Razorpay"],
-    summary:
-      "MVVM with Provider state management; Razorpay integration for in-app purchases, template licensing, and premium subscription tiers.",
-    tags: ["MVVM", "Razorpay", "E-Commerce"],
+    id: "frosty-foods",
+    title: "Frosty Foods",
+    context: "TL Technologies",
+    summary: "Contributed to the consumer app for ordering food and groceries.",
   },
   {
-    id: "dils-trading",
-    code: "DASH_DILS_07",
-    title: "DilsTrading",
-    dates: "Jul – Aug 2024",
-    stack: ["PHP", "JavaScript", "CSS"],
+    id: "edmento-mini-ai",
+    title: "Edmento Mini Apps and Edmento AI",
+    context: "Edmento Technologies",
     summary:
-      "Admin management dashboard for product catalogs, categorized inventory, and customer orders with dynamic JavaScript-driven interactions.",
-    tags: ["Admin Dashboard", "Inventory", "PHP/JS"],
+      "Built the mini apps. Contributed to Edmento AI, a learning platform still in development.",
+  },
+];
+
+const [resolve, easypack, bus] = PRIMARY_PROJECTS;
+
+export const TRAY_APPS: TrayApp[] = [
+  { ...resolve, summary: "School management, with AI built in.", status: "On both stores" },
+  { ...easypack, summary: "ERP for corrugated box makers.", status: "On both stores" },
+  { ...bus, summary: "Live bus tracking for schools.", status: "On both stores" },
+  {
+    id: "frosty-business",
+    title: "Frosty Business",
+    summary: "Orders, dispatch and payouts for delivery partners.",
+    status: "Released on Google Play",
+    tint: "iris",
+  },
+  {
+    id: "every-home",
+    title: "Every Home",
+    summary: "Home services and hardware, for the US market.",
+    status: "Core modules",
+    tint: "straw",
+  },
+  {
+    id: "sales-lead-tracker",
+    title: "Call Tracker",
+    summary: "Sales leads and call recording on native Android.",
+    status: "Built July 2026",
+    tint: "rose",
   },
 ];
