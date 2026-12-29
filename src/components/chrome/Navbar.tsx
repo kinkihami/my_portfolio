@@ -17,8 +17,8 @@ export function Navbar() {
   return (
     <header className="nav" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className="container nav__row">
-        <a href="#top" className="nav__mark" onClick={() => setOpen(false)}>
-          {PROFILE_DATA.name}
+        <a href="#top" className="nav__mark" aria-label={`${PROFILE_DATA.name}, back to top`} onClick={() => setOpen(false)}>
+          {PROFILE_DATA.initials}
         </a>
         <button
           type="button"

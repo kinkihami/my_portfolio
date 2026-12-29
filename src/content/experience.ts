@@ -23,7 +23,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "TL Technologies",
     period: "October 2024 to June 2025",
     highlights: [
-      "Developed Frosty Business and core modules for Every Home; contributed to Frosty Foods.",
+      "Developed the Frosty Foods delivery-partner app and core modules for Every Home; contributed to the Frosty Foods consumer app.",
     ],
   },
   {

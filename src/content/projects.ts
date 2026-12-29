@@ -75,11 +75,11 @@ export const PRIMARY_PROJECTS: PrimaryProject[] = [
 
 export const SECONDARY_PROJECTS: SecondaryProject[] = [
   {
-    id: "frosty-business",
-    title: "Frosty Business",
+    id: "frosty-foods",
+    title: "Frosty Foods",
     context: "TL Technologies",
     summary:
-      "Delivery-partner app for order acceptance, dispatch, live location and payouts. Released on Google Play.",
+      "Built the delivery-partner app: orders, dispatch, live location and payouts, released on Google Play. Contributed to the consumer app.",
   },
   {
     id: "every-home",
@@ -94,12 +94,6 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
     context: "Project, July 2026",
     summary:
       "Leads, contacts and call recordings, captured through native Android to rely less on paid APIs.",
-  },
-  {
-    id: "frosty-foods",
-    title: "Frosty Foods",
-    context: "TL Technologies",
-    summary: "Contributed to the consumer app for ordering food and groceries.",
   },
   {
     id: "edmento-mini-ai",
@@ -117,8 +111,8 @@ export const TRAY_APPS: TrayApp[] = [
   { ...easypack, summary: "ERP for corrugated box makers.", status: "On both stores" },
   { ...bus, summary: "Live bus tracking for schools.", status: "On both stores" },
   {
-    id: "frosty-business",
-    title: "Frosty Business",
+    id: "frosty-foods",
+    title: "Frosty Foods",
     summary: "Orders, dispatch and payouts for delivery partners.",
     status: "Released on Google Play",
     tint: "iris",

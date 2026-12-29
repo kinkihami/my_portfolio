@@ -9,7 +9,7 @@ const ICONS: Record<string, LucideIcon> = {
   "edmento-resolve": GraduationCap,
   easypack: Package,
   "edmento-bus": Bus,
-  "frosty-business": Truck,
+  "frosty-foods": Truck,
   "every-home": House,
   "sales-lead-tracker": PhoneCall,
 };

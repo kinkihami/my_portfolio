@@ -8,7 +8,7 @@ export function HeroIntro() {
       <div className="hero__light" aria-hidden="true" />
       <div className="container hero__grid">
         <div>
-          <h1>{PROFILE_DATA.headline}</h1>
+          <h1>{PROFILE_DATA.name}</h1>
           <p className="lead">{PROFILE_DATA.tagline}</p>
           <div className="actions">
             <Button variant="primary" asChild>

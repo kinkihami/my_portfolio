@@ -5,11 +5,11 @@ export interface MetricItem {
 
 export const PROFILE_DATA = {
   name: "Mohamed Hameesh",
+  initials: "MH",
   title: "Flutter Developer & Product Engineer",
   location: "Kerala, India",
   email: "hameeshkinki@gmail.com",
   phone: "+91 87141 01148",
-  headline: "Mohamed Hameesh builds Flutter apps that ship",
   tagline: "Flutter developer and product engineer in Kerala, releasing on Android and iOS.",
   bio: "I build with Flutter and Dart, structure with Clean Architecture, BLoC and Riverpod, and connect through REST, WebSockets and Firebase. Most of my work is multi-tenant: school management and manufacturing ERP.",
   resumePdf: "/Mohamed-Hameesh-C-Resume.pdf",
